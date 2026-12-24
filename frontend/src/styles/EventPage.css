@@ -1,0 +1,481 @@
+/* =========================================
+   TECHVENTURE — CINEMATIC EVENT PAGES
+   ========================================= */
+
+
+/* Individual event lighting */
+
+.event-page--startup-conclave {
+  --event-glow: rgba(215, 176, 122, 0.14);
+}
+
+.event-page--hackathon {
+  --event-glow: rgba(220, 20, 60, 0.16);
+}
+
+.event-page--job-fair {
+  --event-glow: rgba(217, 221, 224, 0.1);
+}
+
+
+/* =========================================
+   EVENT HERO LAYOUT
+   ========================================= */
+
+.event-page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+
+  padding-bottom: 36px;
+}
+
+.event-page-introduction {
+  min-width: 0;
+}
+
+.event-hero-title {
+  font-size: clamp(38px, 5.4vw, 82px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #b4b8bf 50%,
+    #eeeeee
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.event-page-tagline {
+  margin: 0 0 24px;
+
+  color: var(--color-gold);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+}
+
+
+/* =========================================
+   INTERACTIVE ARTWORK
+   ========================================= */
+
+.event-page-visual {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+  height: clamp(340px, 34vw, 510px);
+
+  --art-x: 0px;
+  --art-y: 0px;
+
+  background: radial-gradient(
+    ellipse at center,
+    var(--event-glow),
+    transparent 65%
+  );
+}
+
+.event-artwork-layer {
+  position: absolute;
+  inset: 2%;
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.event-artwork {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 0 24px var(--event-glow)
+  );
+
+  animation: event-artwork-float 6s ease-in-out infinite;
+}
+
+
+/* Subtle artwork levitation */
+
+@keyframes event-artwork-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+
+/* =========================================
+   ANIMATED SPATIAL ORBITS
+   ========================================= */
+
+.event-art-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+
+  width: 88%;
+  height: 44%;
+
+  border: 1px solid rgba(215, 176, 122, 0.5);
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--orbit-tilt));
+
+  pointer-events: none;
+
+  animation: event-orbit-motion 16s ease-in-out infinite;
+}
+
+.event-art-orbit-one {
+  --orbit-tilt: -28deg;
+}
+
+.event-art-orbit-two {
+  --orbit-tilt: 35deg;
+
+  border-color: rgba(217, 221, 224, 0.35);
+
+  animation-delay: -6s;
+}
+
+@keyframes event-orbit-motion {
+  0%, 100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--orbit-tilt) - 6deg));
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--orbit-tilt) + 6deg));
+  }
+}
+
+
+/* Crimson energy particles */
+
+.event-art-orbit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: #ff465f;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 10px #dc143c,
+    0 0 22px rgba(220, 20, 60, 0.8);
+
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+
+  animation: event-energy-travel 7s linear infinite;
+}
+
+.event-art-orbit-two::before {
+  animation-duration: 10s;
+  animation-delay: -4s;
+}
+
+@keyframes event-energy-travel {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+
+/* =========================================
+   DESKTOP PARALLAX EFFECT
+   ========================================= */
+
+@media (hover: hover)
+  and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  .event-artwork-layer {
+    transform: translate3d(
+      var(--art-x),
+      var(--art-y),
+      0
+    );
+
+    transition: transform 0.2s ease-out;
+  }
+}
+
+
+/* =========================================
+   EVENT OVERVIEW — GLASS BENTO GRID
+   ========================================= */
+
+.event-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.event-overview-card {
+  padding: 30px;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.event-overview-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(215, 176, 122, 0.5);
+
+  box-shadow: 0 0 30px var(--event-glow);
+}
+
+
+/* =========================================
+   EVENT HIGHLIGHTS
+   ========================================= */
+
+.event-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.event-highlight {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 24px;
+
+  color: var(--color-chrome);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.event-highlight svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.event-highlight:hover {
+  transform: translateX(4px);
+
+  background: var(--event-glow);
+  border-color: rgba(215, 176, 122, 0.35);
+}
+
+
+/* =========================================
+   FINAL REGISTRATION CALL TO ACTION
+   ========================================= */
+
+.event-registration-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  margin-top: 40px;
+  padding: 40px;
+
+  background:
+    radial-gradient(
+      ellipse at right bottom,
+      var(--event-glow),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #222224,
+      #0b0b0d
+    );
+
+  border: 1px solid rgba(215, 176, 122, 0.35);
+  border-radius: 24px;
+}
+
+.event-registration-panel h2 {
+  margin: 0 0 12px;
+
+  color: var(--color-chrome);
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+.event-registration-panel p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.event-registration-panel .glass-button {
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================= */
+
+@supports (animation-timeline: view()) {
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .event-overview-card,
+    .event-highlight {
+      animation: event-content-reveal linear both;
+
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@keyframes event-content-reveal {
+  from {
+    opacity: 0.45;
+    translate: 0 25px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET LAYOUT
+   ========================================= */
+
+@media (max-width: 850px) {
+
+  .event-page-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .event-page-introduction {
+    text-align: center;
+  }
+
+  .event-page-visual {
+    max-width: 550px;
+    height: clamp(280px, 75vw, 450px);
+
+    margin-inline: auto;
+  }
+
+  .event-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event-overview-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .event-hero-title {
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .event-overview-grid,
+  .event-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-overview-card:last-child {
+    grid-column: auto;
+  }
+
+  .event-overview-card,
+  .event-highlight {
+    padding: 22px;
+  }
+
+  .event-registration-panel {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 24px;
+  }
+
+  .event-registration-panel .glass-button {
+    width: 100%;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .event-artwork,
+  .event-art-orbit,
+  .event-art-orbit::before {
+    animation: none;
+  }
+
+  .event-overview-card,
+  .event-highlight {
+    transition: none;
+  }
+
+  .event-overview-card:hover,
+  .event-highlight:hover {
+    transform: none;
+  }
+}

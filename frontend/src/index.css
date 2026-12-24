@@ -1,0 +1,68 @@
+/* TechVenture Global Design Tokens */
+
+:root {
+  /* Primary brand colours */
+  --color-obsidian: #070707;
+  --color-chrome: #d9dde0;
+  --color-gold: #d7b07a;
+  --color-crimson: #dc143c;
+
+  /* Supporting interface colours */
+  --color-surface: #141517;
+  --color-titanium: #738899;
+  --color-text-primary: #f2f2f2;
+  --color-text-secondary: #a4a5a7;
+  --color-border: rgba(217, 221, 224, 0.15);
+
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+
+  /* Default page settings */
+  font-family: var(--font-primary);
+  color-scheme: dark;
+  color: var(--color-text-primary);
+  background-color: var(--color-obsidian);
+}
+
+/* Consistent sizing across all elements */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove default browser spacing */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Ensure React occupies the full viewport */
+#root {
+  min-height: 100vh;
+}
+
+/* Reset default hyperlink styling */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Maintain consistent typography in forms */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Keep images responsive */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Accessible keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}

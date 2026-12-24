@@ -1,0 +1,742 @@
+/* =========================================
+   TECHVENTURE — PREMIUM REGISTRATION FORMS
+   ========================================= */
+
+/* Event-specific registration artwork */
+
+.info-page:has(#team-name) {
+  --registration-artwork: url('../assets/hackathon-hero.webp');
+}
+
+.info-page:has(#startup-participant-name) {
+  --registration-artwork: url('../assets/startup-hero.webp');
+}
+
+.info-page:has(#job-fair-participant-name) {
+  --registration-artwork: url('../assets/job-fair-hero.webp');
+}
+
+
+/* =========================================
+   REGISTRATION HERO
+   ========================================= */
+
+.info-page .registration-form-heading {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  max-width: 100%;
+  min-height: 270px;
+
+  margin-block: 24px 40px;
+  padding: 36px;
+  padding-right: clamp(180px, 30vw, 450px);
+
+  background:
+    radial-gradient(
+      ellipse at right,
+      rgba(215, 176, 122, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.01)
+    );
+
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+
+
+/* Individual event artwork displayed beside the title */
+
+.registration-form-heading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 2%;
+  z-index: -1;
+
+  width: 30%;
+  height: 95%;
+
+  background-image: var(--registration-artwork, none);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: translateY(-50%);
+
+  opacity: 0.85;
+
+  pointer-events: none;
+}
+
+.registration-form-heading .info-title {
+  font-size: clamp(32px, 4vw, 58px);
+}
+
+.registration-form-heading .info-description {
+  font-size: 16px;
+}
+
+.registration-heading-icon {
+  margin-bottom: 20px;
+
+  color: var(--color-gold);
+
+  filter: drop-shadow(
+    0 0 12px rgba(215, 176, 122, 0.2)
+  );
+}
+
+
+/* =========================================
+   RETURN NAVIGATION
+   ========================================= */
+
+.form-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+
+  transition: color 0.3s ease;
+}
+
+.form-back-link:hover {
+  color: var(--color-gold);
+}
+
+.form-back-link svg {
+  transition: transform 0.3s ease;
+}
+
+.form-back-link:hover svg {
+  transform: translateX(-4px);
+}
+
+
+/* =========================================
+   REGISTRATION FORM LAYOUT
+   ========================================= */
+
+.registration-form-container {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+
+/* =========================================
+   HACKATHON TEAM SUMMARY
+   ========================================= */
+
+.form-team-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 36px;
+  padding: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #24211d,
+      #121214 70%
+    ) padding-box,
+    var(--premium-frame) border-box;
+
+  border: 1px solid transparent;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.form-team-summary svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.form-team-summary strong {
+  color: var(--color-chrome);
+  font-size: 17px;
+}
+
+.form-team-summary p {
+  margin: 6px 0 0;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.team-size-count {
+  flex-shrink: 0;
+
+  margin-left: auto;
+  padding-left: 22px;
+
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+
+  border-left: 1px solid var(--color-border);
+}
+
+
+/* =========================================
+   PREMIUM LIQUID GLASS FORM PANELS
+   ========================================= */
+
+.registration-form .form-panel {
+  position: relative;
+
+  min-width: 0;
+  margin: 0;
+  padding: 32px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #202023,
+      #111113 45%,
+      #0b0b0d
+    ) padding-box,
+    var(--premium-frame) border-box;
+
+  border: 1px solid transparent;
+  border-radius: 22px;
+
+  box-shadow:
+    inset 0 1px 10px rgba(255, 255, 255, 0.035),
+    0 12px 32px rgba(0, 0, 0, 0.25);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* Highlight the active form section */
+
+.registration-form .form-panel:focus-within {
+  border-color: rgba(215, 176, 122, 0.45);
+
+  box-shadow:
+    0 0 28px rgba(215, 176, 122, 0.045);
+}
+
+
+/* Form section title */
+
+.form-panel legend {
+  padding: 8px 14px;
+
+  color: var(--color-gold);
+  font-size: 16px;
+  font-weight: 600;
+
+  background: #131315;
+
+  border: 1px solid rgba(215, 176, 122, 0.25);
+  border-radius: 8px;
+}
+
+
+/* =========================================
+   RESPONSIVE FIELD GRID
+   ========================================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: var(--color-chrome);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* =========================================
+   PREMIUM INPUT FIELDS
+   ========================================= */
+
+.registration-form .form-field input,
+.registration-form .form-field select,
+.registration-form .form-field textarea {
+
+  width: 100%;
+  min-height: 52px;
+
+  padding: 15px 17px;
+
+  color: var(--color-text-primary);
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(217, 221, 224, 0.16);
+  border-radius: 12px;
+
+  font-size: 14px;
+
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.14);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Input placeholders */
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #929397;
+}
+
+
+/* Input hover */
+
+.registration-form .form-field input:hover,
+.registration-form .form-field select:hover,
+.registration-form .form-field textarea:hover {
+  border-color: rgba(217, 221, 224, 0.3);
+}
+
+
+/* Input focus */
+
+.registration-form .form-field input:focus,
+.registration-form .form-field select:focus,
+.registration-form .form-field textarea:focus {
+
+  outline: none;
+
+  background: rgba(215, 176, 122, 0.035);
+
+  border-color: var(--color-gold);
+
+  box-shadow:
+    0 0 0 3px rgba(215, 176, 122, 0.08),
+    0 0 18px rgba(215, 176, 122, 0.045);
+}
+
+.form-field select option {
+  color: var(--color-chrome);
+  background: #171719;
+}
+
+.form-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+
+/* =========================================
+   STARTUP REGISTRATION TYPE
+   ========================================= */
+
+.registration-form .form-mode-option {
+  position: relative;
+
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.registration-form .form-mode-option:has(input:checked) {
+
+  background: linear-gradient(
+    145deg,
+    rgba(215, 176, 122, 0.1),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border-color: var(--color-gold);
+
+  box-shadow:
+    0 0 24px rgba(215, 176, 122, 0.07);
+}
+
+
+/* =========================================
+   ADD TEAM MEMBER BUTTON
+   ========================================= */
+
+.form-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 20px;
+
+  color: var(--color-gold);
+
+  background: rgba(215, 176, 122, 0.035);
+
+  border: 1px dashed rgba(215, 176, 122, 0.4);
+  border-radius: 16px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.form-add-button:hover:not(:disabled) {
+  background: rgba(215, 176, 122, 0.08);
+
+  border-color: var(--color-gold);
+
+  box-shadow:
+    0 0 20px rgba(215, 176, 122, 0.07);
+}
+
+.form-add-button:disabled {
+  color: var(--color-text-secondary);
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   REMOVE MEMBER BUTTON
+   ========================================= */
+
+.form-member-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-bottom: 24px;
+}
+
+.form-remove-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  color: #ff8a9f;
+
+  background: rgba(220, 20, 60, 0.065);
+
+  border: 1px solid rgba(220, 20, 60, 0.3);
+  border-radius: 10px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.form-remove-button:hover {
+  background: rgba(220, 20, 60, 0.14);
+
+  border-color: rgba(220, 20, 60, 0.6);
+}
+
+
+/* =========================================
+   PREMIUM RESUME SELECTION PANEL
+   ========================================= */
+
+.form-panel .resume-upload-panel {
+  padding: 42px 24px;
+
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(215, 176, 122, 0.07),
+      transparent 65%
+    ),
+    rgba(255, 255, 255, 0.015);
+
+  border: 1px dashed rgba(215, 176, 122, 0.4);
+  border-radius: 18px;
+}
+
+.form-panel .resume-upload-panel:hover {
+  border-color: var(--color-gold);
+}
+
+.resume-upload-panel input::file-selector-button {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.resume-upload-panel input::file-selector-button:hover {
+  background: rgba(215, 176, 122, 0.1);
+}
+
+
+/* =========================================
+   FORM VALIDATION FEEDBACK
+   ========================================= */
+
+.form-note {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.form-notice {
+  padding: 18px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.form-notice-error {
+  color: #ff9aab;
+  background: rgba(220, 20, 60, 0.07);
+
+  border: 1px solid rgba(220, 20, 60, 0.3);
+}
+
+.form-notice-info {
+  color: var(--color-gold);
+  background: rgba(215, 176, 122, 0.07);
+
+  border: 1px solid rgba(215, 176, 122, 0.25);
+}
+
+
+/* =========================================
+   PREMIUM FORM ACTION PANEL
+   ========================================= */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #1a1a1c,
+    #0b0b0d
+  );
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+}
+
+.form-actions > span {
+  color: var(--color-gold);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.form-submit-button {
+  gap: 14px;
+
+  min-width: 210px;
+  padding: 16px 28px;
+
+  cursor: pointer;
+}
+
+.form-submit-button svg {
+  transition: transform 0.3s ease;
+}
+
+.form-submit-button:hover svg {
+  transform: translateX(4px);
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET LAYOUT
+   ========================================= */
+
+@media (max-width: 850px) {
+
+  .info-page .registration-form-heading {
+    min-height: 230px;
+
+    padding: 28px;
+    padding-right: 32%;
+  }
+
+  .registration-form-heading::after {
+    right: 1%;
+    width: 30%;
+  }
+
+  .registration-form .form-panel {
+    padding: 26px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .info-page .registration-form-heading {
+    min-height: auto;
+
+    margin-block: 20px 32px;
+    padding: 24px;
+  }
+
+  .registration-form-heading::after {
+    display: none;
+  }
+
+  .registration-form-heading .info-title {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+
+  .registration-form-heading .info-description {
+    font-size: 14px;
+  }
+
+  .registration-form {
+    gap: 24px;
+  }
+
+  .registration-form .form-panel {
+    padding: 20px;
+
+    border-radius: 16px;
+  }
+
+  .form-panel legend {
+    font-size: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .form-field {
+    gap: 10px;
+  }
+
+  .registration-form .form-field input,
+  .registration-form .form-field select,
+  .registration-form .form-field textarea {
+    font-size: 16px;
+  }
+
+  .form-team-summary {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .team-size-count {
+    padding-left: 12px;
+    font-size: 19px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-submit-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .registration-form .form-mode-option {
+    padding: 18px;
+  }
+
+  .form-panel .resume-upload-panel {
+    padding: 28px 16px;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .form-back-link,
+  .form-back-link svg,
+  .form-panel,
+  .form-field input,
+  .form-field select,
+  .form-field textarea,
+  .form-mode-option,
+  .form-add-button,
+  .form-remove-button,
+  .form-submit-button svg {
+    transition: none;
+  }
+
+  .form-back-link:hover svg,
+  .form-submit-button:hover svg {
+    transform: none;
+  }
+}

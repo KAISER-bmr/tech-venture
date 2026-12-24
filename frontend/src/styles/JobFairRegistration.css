@@ -1,0 +1,200 @@
+/* =========================================
+   TECHVENTURE — JOB FAIR REGISTRATION
+   ========================================= */
+
+
+/* =========================================
+   RESUME SELECTION PANEL
+   ========================================= */
+
+.resume-upload-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  padding: 40px 24px;
+
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(215, 176, 122, 0.04),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border: 1px dashed rgba(215, 176, 122, 0.4);
+  border-radius: 16px;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.resume-upload-panel:hover {
+  border-color: var(--color-gold);
+}
+
+.resume-upload-icon {
+  margin-bottom: 8px;
+
+  color: var(--color-gold);
+
+  filter: drop-shadow(
+    0 0 12px rgba(215, 176, 122, 0.2)
+  );
+}
+
+.resume-upload-title {
+  margin: 0;
+
+  color: var(--color-chrome);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.resume-upload-description {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   CUSTOM FILE INPUT
+   ========================================= */
+
+.form-field .resume-upload-panel input[type="file"] {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 12px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.resume-upload-panel input::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 14px;
+
+  color: var(--color-chrome);
+
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid rgba(215, 176, 122, 0.3);
+  border-radius: 7px;
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.resume-upload-panel input::file-selector-button:hover {
+  border-color: var(--color-gold);
+}
+
+
+/* =========================================
+   SELECTED FILE PREVIEW
+   ========================================= */
+
+.resume-file-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 20px;
+  padding: 18px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.resume-file-icon {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.resume-file-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.resume-file-details strong {
+  overflow-wrap: anywhere;
+
+  color: var(--color-chrome);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.resume-file-details span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+
+/* =========================================
+   FILE VALIDATION ERRORS
+   ========================================= */
+
+.resume-error-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 18px;
+}
+
+.resume-error {
+  margin: 0;
+
+  color: #ff9aab;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .resume-upload-panel {
+    padding: 28px 16px;
+  }
+
+  .resume-file-preview {
+    flex-wrap: wrap;
+  }
+
+  .resume-file-preview .form-remove-button {
+    margin-left: auto;
+  }
+
+  .resume-upload-panel input::file-selector-button {
+    margin-right: 6px;
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .resume-upload-panel {
+    transition: none;
+  }
+}

@@ -1,0 +1,189 @@
+/* =========================================
+   TECHVENTURE — CINEMATIC 404 PAGE
+   ========================================= */
+
+.not-found-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 65vh;
+  padding: 48px 24px;
+
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 20, 60, 0.07),
+    transparent 55%
+  );
+}
+
+
+/* =========================================
+   FUTURISTIC RADAR VISUAL
+   ========================================= */
+
+.not-found-radar {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 112px;
+  height: 112px;
+
+  margin-bottom: 36px;
+
+  color: var(--color-gold);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border: 1px solid rgba(215, 176, 122, 0.3);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 35px rgba(215, 176, 122, 0.08);
+}
+
+.radar-ring {
+  position: absolute;
+
+  width: 130%;
+  height: 130%;
+
+  border: 1px solid rgba(215, 176, 122, 0.2);
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  animation: radar-pulse 3s ease-out infinite;
+}
+
+.radar-ring-two {
+  animation-delay: -1.5s;
+}
+
+@keyframes radar-pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+
+/* =========================================
+   METALLIC ERROR CODE
+   ========================================= */
+
+.not-found-code {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(80px, 14vw, 200px);
+  font-weight: 700;
+  letter-spacing: -6px;
+  line-height: 1;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #a9adb4 45%,
+    #555960 50%,
+    #eeeeee 90%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.not-found-panel h1 {
+  margin: 24px 0 16px;
+
+  color: var(--color-chrome);
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 700;
+}
+
+.not-found-description {
+  max-width: 500px;
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   NAVIGATION ACTIONS
+   ========================================= */
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+
+  margin-top: 32px;
+}
+
+.not-found-actions .glass-button {
+  gap: 10px;
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .not-found-panel {
+    min-height: 60vh;
+    padding: 32px 12px;
+  }
+
+  .not-found-radar {
+    width: 90px;
+    height: 90px;
+  }
+
+  .not-found-code {
+    letter-spacing: -3px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .not-found-actions .glass-button {
+    width: 100%;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .radar-ring {
+    animation: none;
+  }
+}

@@ -1,0 +1,320 @@
+/* =========================================
+   TECHVENTURE — PREMIUM DESIGN SYSTEM
+   Obsidian Spatial × Liquid Chrome
+   ========================================= */
+
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+
+@import '@fontsource/orbitron/600.css';
+@import '@fontsource/orbitron/700.css';
+
+
+/* Premium typography and surface tokens */
+
+:root {
+  --font-ui: 'Space Grotesk', sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+
+  --premium-frame: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.32),
+    rgba(217, 221, 224, 0.08) 38%,
+    rgba(215, 176, 122, 0.32) 80%,
+    rgba(220, 20, 60, 0.2)
+  );
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+
+/* =========================================
+   FUTURISTIC TYPOGRAPHY
+   ========================================= */
+
+.navbar-brand,
+.hero-title,
+.intro-title,
+.footer-brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.navbar-brand {
+  font-size: clamp(18px, 1.7vw, 28px);
+  letter-spacing: -0.8px;
+}
+
+.hero-title {
+  font-size: clamp(26px, 4.6vw, 78px);
+  font-size: clamp(26px, 10.4cqi, 84px);
+
+  letter-spacing: -0.035em;
+}
+
+.info-eyebrow {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+}
+
+.info-title,
+.info-section-title,
+.event-card-title {
+  font-weight: 700;
+}
+
+
+/* =========================================
+   CINEMATIC LIQUID CHROME BACKGROUND
+   ========================================= */
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url('../assets/liquid-chrome.webp');
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  opacity: 0.85;
+
+  pointer-events: none;
+}
+
+
+/* Extend the visual identity to other pages */
+
+.info-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.info-page::before {
+  content: '';
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+
+  height: clamp(280px, 40vw, 550px);
+
+  background: url('../assets/liquid-chrome.webp')
+    center bottom / cover no-repeat;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 25%,
+    transparent 100%
+  );
+
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   REFLECTIVE METALLIC GLASS SURFACES
+   ========================================= */
+
+.event-stats-list,
+.event-card,
+.info-panel,
+.registration-option,
+.about-preview-panel,
+.sponsors-announcement,
+.confirmation-panel {
+
+  background:
+    linear-gradient(
+      145deg,
+      #242426 0%,
+      #141416 28%,
+      #09090b 70%,
+      #121013 100%
+    ) padding-box,
+    var(--premium-frame) border-box;
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    inset 0 2px 12px rgba(255, 255, 255, 0.045),
+    inset 0 -2px 10px rgba(215, 176, 122, 0.045),
+    0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Premium glass buttons and floating widgets */
+
+.glass-button,
+.navbar-register,
+.orbit-widget {
+
+  background:
+    linear-gradient(
+      145deg,
+      #252528,
+      #111113 45%,
+      #151214
+    ) padding-box,
+    linear-gradient(
+      135deg,
+      #b5b8bd,
+      #3f4043 35%,
+      #51443a 70%,
+      #d7b07a
+    ) border-box;
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    inset 0 1px 12px rgba(255, 255, 255, 0.07),
+    inset 0 -2px 8px rgba(215, 176, 122, 0.07),
+    0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hero-actions .glass-button {
+  min-width: 180px;
+  padding: 15px 25px;
+  font-size: 16px;
+}
+
+
+/* =========================================
+   REFINED HOMEPAGE SPACING
+   ========================================= */
+
+.event-stats-section {
+  padding-block: 12px 18px;
+}
+
+.event-stats-list {
+  padding-block: 14px;
+}
+
+.event-cards-section {
+  padding-top: 8px;
+}
+
+.event-card {
+  min-height: 180px;
+  padding: 26px;
+}
+
+
+/* =========================================
+   FORM AND FAQ SURFACES
+   ========================================= */
+
+.form-panel,
+.faq-item {
+  background:
+    linear-gradient(
+      145deg,
+      #19191b,
+      #0c0c0e
+    ) padding-box,
+    var(--premium-frame) border-box;
+
+  border: 1px solid transparent;
+}
+
+
+/* =========================================
+   SMOOTH PAGE TRANSITIONS
+   ========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .layout-page-transition {
+    animation: premium-page-enter 0.55s ease-out both;
+  }
+}
+
+@keyframes premium-page-enter {
+  from {
+    opacity: 0.5;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   SCROLL-TRIGGERED REVEAL ANIMATIONS
+   ========================================= */
+
+/* Only activate in compatible browsers */
+
+@supports (animation-timeline: view()) {
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .event-card,
+    .info-grid .info-panel,
+    .registration-option,
+    .faq-item,
+    .about-preview-layout {
+
+      animation: premium-scroll-reveal linear both;
+
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@keyframes premium-scroll-reveal {
+  from {
+    opacity: 0.45;
+    translate: 0 24px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+
+/* =========================================
+   MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .hero-actions .glass-button {
+    min-width: 0;
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+
+  .hero-section::before {
+    background-size: auto 100%;
+    opacity: 0.55;
+  }
+
+  .event-card {
+    padding: 22px;
+  }
+
+  .event-stats-list {
+    padding-block: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(26px, 10.4cqi, 65px);
+  }
+}

@@ -1,0 +1,415 @@
+/* =========================================
+   TECHVENTURE 2027
+   Cinematic Brand Introduction
+   ========================================= */
+
+.tv-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: grid;
+  place-items: center;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #050506;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+
+  touch-action: none;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body:has(.tv-intro-screen) {
+  overflow: hidden;
+}
+
+
+/* Cinematic metallic background */
+
+.tv-intro-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(215, 176, 122, 0.08),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(220, 20, 60, 0.15),
+      transparent 45%
+    ),
+    linear-gradient(
+      rgba(5, 5, 6, 0.65),
+      rgba(5, 5, 6, 0.88)
+    ),
+    url('../assets/liquid-chrome.webp') center / cover;
+
+  animation: tvBackgroundReveal 2200ms ease both;
+}
+
+
+/* =========================================
+   METALLIC ORBITAL INTERFACE
+   ========================================= */
+
+.tv-intro-rings {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: min(82vw, 640px);
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+.tv-intro-ring {
+  position: absolute;
+
+  border: 1px solid rgba(217, 221, 224, 0.09);
+  border-radius: 50%;
+}
+
+.ring-outer {
+  inset: 0;
+
+  border-top-color: rgba(215, 176, 122, 0.7);
+
+  animation: tvOrbitRotate 12s linear infinite;
+}
+
+.ring-middle {
+  inset: 20px;
+
+  border-right-color: rgba(220, 20, 60, 0.5);
+
+  animation: tvOrbitRotate 10s linear infinite reverse;
+}
+
+.ring-inner {
+  inset: 40px;
+
+  border-bottom-color: rgba(217, 221, 224, 0.35);
+
+  animation: tvOrbitRotate 16s linear infinite;
+}
+
+
+/* =========================================
+   UNIVERSITY BRANDING
+   ========================================= */
+
+.tv-intro-content {
+  position: relative;
+  z-index: 2;
+
+  width: 94%;
+  max-width: 1400px;
+
+  text-align: center;
+
+  transition:
+    transform 1000ms ease,
+    opacity 800ms ease,
+    filter 800ms ease;
+}
+
+.tv-intro-university {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  animation: tvTextReveal 750ms ease both;
+}
+
+.tv-intro-logo {
+  width: 58px;
+  height: 58px;
+
+  object-fit: contain;
+}
+
+.tv-intro-university-name {
+  margin: 10px 0 0;
+
+  color: #d9dde0;
+
+  font-size: clamp(11px, 1.2vw, 17px);
+  font-weight: 500;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.tv-intro-presents {
+  color: #d7b07a;
+
+  font-size: 11px;
+  letter-spacing: 0.45em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   CINEMATIC CHROME TITLE
+   ========================================= */
+
+.tv-intro-title-wrapper {
+  margin-top: 30px;
+
+  animation: tvTitleReveal 1000ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    200ms both;
+}
+
+.tv-intro-title {
+  margin: 0;
+
+  font-family: var(
+    --font-display,
+    'Orbitron',
+    sans-serif
+  );
+
+  font-weight: 700;
+  font-size: clamp(25px, 8.4vw, 125px);
+
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    115deg,
+    #71777c 0%,
+    #eef0f2 20%,
+    #a5aab0 35%,
+    #ffffff 48%,
+    #d7b07a 52%,
+    #b0b6bd 65%,
+    #ffffff 85%,
+    #797e83 100%
+  );
+
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+  animation: tvChromeSweep 1700ms ease-in-out 350ms both;
+}
+
+
+/* =========================================
+   EVENT YEAR AND TAGLINE
+   ========================================= */
+
+.tv-intro-year {
+  margin: 16px 0 24px;
+
+  color: #d7b07a;
+
+  font-size: clamp(16px, 2vw, 24px);
+  letter-spacing: 0.55em;
+
+  animation: tvTextReveal 650ms ease 650ms both;
+}
+
+.tv-intro-tagline {
+  margin: 0;
+
+  color: #c4c8cc;
+
+  font-size: clamp(12px, 1.8vw, 21px);
+  font-weight: 400;
+
+  letter-spacing: 0.08em;
+
+  animation: tvTextReveal 750ms ease 800ms both;
+}
+
+
+/* Decorative cinematic light */
+
+.tv-intro-light {
+  width: min(220px, 50%);
+  height: 2px;
+
+  margin: 44px auto 0;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tv-intro-light span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d7b07a,
+    #ffffff,
+    transparent
+  );
+
+  box-shadow: 0 0 18px rgba(215, 176, 122, 0.6);
+
+  transform-origin: center;
+
+  animation: tvLightExpand 1500ms ease 350ms both;
+}
+
+
+/* =========================================
+   SEAMLESS HOMEPAGE TRANSITION
+   ========================================= */
+
+.tv-intro-screen.tv-intro-exit {
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 1000ms;
+}
+
+.tv-intro-exit .tv-intro-content {
+  transform: scale(1.08);
+  filter: blur(8px);
+  opacity: 0;
+}
+
+
+/* =========================================
+   ANIMATION KEYFRAMES
+   ========================================= */
+
+@keyframes tvTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes tvTitleReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(14px);
+
+    clip-path: inset(50% 0 50% 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+
+    clip-path: inset(-5% 0 -5% 0);
+  }
+}
+
+@keyframes tvChromeSweep {
+  from {
+    background-position: 100% center;
+  }
+
+  to {
+    background-position: 0% center;
+  }
+}
+
+@keyframes tvOrbitRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tvBackgroundReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tvLightExpand {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+  .tv-intro-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .tv-intro-university-name {
+    letter-spacing: 0.06em;
+  }
+
+  .tv-intro-title-wrapper {
+    margin-top: 24px;
+  }
+
+  .tv-intro-tagline {
+    letter-spacing: 0.02em;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-intro-screen,
+  .tv-intro-screen * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

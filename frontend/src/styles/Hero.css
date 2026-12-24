@@ -1,0 +1,452 @@
+/* =========================================
+   TECHVENTURE — CINEMATIC HOMEPAGE HERO
+   ========================================= */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 78% 60%,
+      rgba(220, 20, 60, 0.08),
+      transparent 38%
+    ),
+    #070707;
+}
+
+
+/* Compact cinematic desktop layout */
+
+.hero-container {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.06fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 28px;
+
+  min-height: 0;
+
+  padding-inline: clamp(20px, 4.5vw, 76px);
+  padding-block: 12px 0;
+}
+
+
+/* =========================================
+   EVENT IDENTITY
+   ========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+
+  min-width: 0;
+  padding-block: 24px 40px;
+
+  container-type: inline-size;
+}
+
+.hero-university {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  color: var(--color-chrome);
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 500;
+}
+
+.hero-university img {
+  width: 56px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* Responsive chrome title — prevents clipping */
+
+.hero-title {
+  margin: 14px 0 0;
+
+  font-size: clamp(32px, 4.6vw, 84px);
+  font-size: clamp(28px, 11.7cqi, 90px);
+
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 5%,
+    #c7c9cd 35%,
+    #81858b 55%,
+    #cbd0d4 80%,
+    #ffffff 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-year {
+  margin: 10px 0 22px;
+
+  color: var(--color-gold);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 10px;
+}
+
+.hero-tagline {
+  margin: 0 0 16px;
+
+  color: var(--color-chrome);
+  font-size: clamp(22px, 2.3vw, 38px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hero-description {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: clamp(15px, 1.5vw, 23px);
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   PREMIUM LIQUID GLASS BUTTONS
+   ========================================= */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  margin-top: 32px;
+}
+
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 28px;
+
+  color: var(--color-text-primary);
+
+  background:
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(215, 176, 122, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  border: 1px solid rgba(215, 176, 122, 0.4);
+  border-radius: 12px;
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    inset 0 1px 8px rgba(255, 255, 255, 0.06),
+    0 8px 25px rgba(0, 0, 0, 0.2);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.glass-button:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--color-gold);
+
+  box-shadow: 0 0 24px rgba(215, 176, 122, 0.18);
+}
+
+
+/* =========================================
+   LARGE CHROME AI CHARACTER
+   ========================================= */
+
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: clamp(390px, 32vw, 540px);
+}
+
+.hero-character {
+  position: absolute;
+  inset: -3% -4% -10% 5%;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-character img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+
+/* =========================================
+   METALLIC ORBITAL RINGS
+   ========================================= */
+
+.orbit-system {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 94%;
+  height: 42%;
+
+  border: 1.5px solid rgba(217, 221, 224, 0.65);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  transform: translate(-50%, -50%) rotate(-25deg);
+
+  border-color: rgba(215, 176, 122, 0.8);
+
+  box-shadow:
+    0 0 10px rgba(215, 176, 122, 0.12),
+    inset 0 0 8px rgba(215, 176, 122, 0.08);
+}
+
+.orbit-two {
+  transform: translate(-50%, -50%) rotate(40deg);
+
+  border-color: rgba(217, 221, 224, 0.65);
+}
+
+.orbit-three {
+  transform: translate(-50%, -50%) rotate(85deg);
+
+  border-color: rgba(220, 20, 60, 0.25);
+}
+
+
+/* Foreground orbit crossing the AI character */
+
+.hero-visual::after {
+  content: '';
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+
+  width: 94%;
+  height: 42%;
+
+  border: 1.5px solid transparent;
+  border-bottom-color: rgba(215, 176, 122, 0.9);
+  border-radius: 50%;
+
+  --orbit-angle: -25deg;
+
+  transform: translate(-50%, -50%) rotate(-25deg);
+
+  animation: orbit-drift 12s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   FLOATING LIQUID GLASS EVENT WIDGETS
+   ========================================= */
+
+.orbit-widget {
+  position: absolute;
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 160px;
+  padding: 16px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(215, 176, 122, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(48, 48, 50, 0.8),
+      rgba(8, 8, 10, 0.85)
+    );
+
+  backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(215, 176, 122, 0.45);
+  border-radius: 14px;
+
+  box-shadow:
+    inset 0 1px 6px rgba(255, 255, 255, 0.08),
+    0 8px 30px rgba(0, 0, 0, 0.4);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.orbit-widget:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--color-gold);
+
+  box-shadow: 0 0 25px rgba(215, 176, 122, 0.2);
+}
+
+.widget-title {
+  color: var(--color-gold);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.widget-description {
+  color: var(--color-chrome);
+  font-size: 14px;
+}
+
+.widget-build {
+  top: 14%;
+  left: 0;
+}
+
+.widget-connect {
+  top: 35%;
+  right: 0;
+}
+
+.widget-create {
+  bottom: 22%;
+  left: 3%;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET AND MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 850px) {
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    padding-block: 36px 0;
+  }
+
+  .hero-content {
+    padding-block: 0;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 11.7cqi, 76px);
+  }
+
+  .hero-university,
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .hero-university img {
+    width: 44px;
+  }
+
+  .hero-tagline {
+    font-size: 21px;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .glass-button {
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+
+  .orbit-widget {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .widget-title {
+    font-size: 12px;
+  }
+
+  .widget-description {
+    font-size: 10px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .glass-button,
+  .orbit-widget {
+    transition: none;
+  }
+
+  .hero-visual::after {
+    animation: none;
+  }
+}

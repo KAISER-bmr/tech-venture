@@ -1,0 +1,213 @@
+/* =========================================
+   TECHVENTURE — HERO ANIMATION SYSTEM
+   ========================================= */
+
+
+/* Orbital ring configuration */
+
+.orbit-one {
+  --orbit-angle: -25deg;
+  --orbit-speed: 12s;
+}
+
+.orbit-two {
+  --orbit-angle: 40deg;
+  --orbit-speed: 16s;
+}
+
+.orbit-three {
+  --orbit-angle: 85deg;
+  --orbit-speed: 20s;
+}
+
+.orbit {
+  animation: orbit-drift var(--orbit-speed) ease-in-out infinite;
+}
+
+/* Slowly change the angle of each orbital ring */
+
+@keyframes orbit-drift {
+  0%, 100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--orbit-angle) - 5deg));
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--orbit-angle) + 5deg));
+  }
+}
+
+
+/* =========================================
+   CRIMSON ORBITAL ENERGY PARTICLES
+   ========================================= */
+
+.orbit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: #ff5252;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 8px #ff1744,
+    0 0 16px #dc143c,
+    0 0 28px rgba(220, 20, 60, 0.6);
+
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+
+  animation: energy-travel 6s linear infinite;
+}
+
+/* Independent particle speeds */
+
+.orbit-two::before {
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.orbit-three::before {
+  animation-duration: 12s;
+  animation-delay: -6s;
+}
+
+@keyframes energy-travel {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+
+/* =========================================
+   AI CHARACTER MOTION
+   ========================================= */
+
+.hero-character img {
+  animation: character-float 6s ease-in-out infinite;
+
+  filter: drop-shadow(
+    0 0 24px rgba(220, 20, 60, 0.1)
+  );
+}
+
+/* Subtle character levitation */
+
+@keyframes character-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+
+/* =========================================
+   FLOATING LIQUID GLASS WIDGETS
+   ========================================= */
+
+.orbit-widget {
+  animation: widget-float 5s ease-in-out infinite;
+}
+
+.widget-build {
+  animation-delay: 0s;
+}
+
+.widget-connect {
+  animation-delay: -1.5s;
+}
+
+.widget-create {
+  animation-delay: -3s;
+}
+
+/* Keep widgets stable during interaction */
+
+.orbit-widget:hover,
+.orbit-widget:focus-visible {
+  animation-play-state: paused;
+}
+
+@keyframes widget-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+
+/* =========================================
+   INTERACTIVE SPATIAL PARALLAX
+   ========================================= */
+
+.hero-visual {
+  --hero-x: 0px;
+  --hero-y: 0px;
+}
+
+/* Enable cursor tracking on suitable desktop devices */
+
+@media (hover: hover)
+  and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  /* Character follows the cursor */
+
+  .hero-character {
+    transform: translate3d(
+      var(--hero-x),
+      var(--hero-y),
+      0
+    );
+
+    transition: transform 0.18s ease-out;
+  }
+
+  /* Orbital rings move in the opposite direction */
+
+  .orbit-system {
+    transform: translate3d(
+      calc(var(--hero-x) * -0.35),
+      calc(var(--hero-y) * -0.35),
+      0
+    );
+
+    transition: transform 0.25s ease-out;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbit::before,
+  .hero-character img,
+  .orbit-widget {
+    animation: none;
+  }
+
+  .orbit::before {
+    offset-distance: 25%;
+  }
+}

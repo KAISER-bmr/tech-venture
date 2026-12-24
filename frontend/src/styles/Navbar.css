@@ -1,0 +1,399 @@
+/* =========================================
+   TECHVENTURE — SPATIAL GLASS NAVIGATION
+   ========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(7, 7, 7, 0.85);
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+
+  border-bottom: 1px solid rgba(217, 221, 224, 0.12);
+}
+
+
+/* Subtle metallic header edge */
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(215, 176, 122, 0.25),
+    rgba(217, 221, 224, 0.1),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+
+/* Navigation layout */
+
+.navbar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  min-height: 76px;
+}
+
+
+/* =========================================
+   CHROME EVENT WORDMARK
+   ========================================= */
+
+.navbar-brand {
+  flex-shrink: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.7vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #95999f 48%,
+    #e7ee7e
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  transition: filter 0.3s ease;
+}
+
+.navbar-brand:hover {
+  filter: brightness(1.25);
+}
+
+
+/* =========================================
+   DESKTOP NAVIGATION
+   ========================================= */
+
+.navbar-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: clamp(18px, 2.5vw, 42px);
+}
+
+.navbar-link-group {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 36px);
+
+  --indicator-x: 0px;
+  --indicator-width: 0px;
+  --indicator-opacity: 0;
+}
+
+.navbar-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  color: var(--color-chrome);
+
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition: color 0.25s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active,
+.navbar-link:focus-visible {
+  color: var(--color-gold);
+}
+
+
+/* =========================================
+   ANIMATED METALLIC NAVIGATION INDICATOR
+   ========================================= */
+
+.navbar-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+
+  width: var(--indicator-width);
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d7b07a 25%,
+    #f4ddba 50%,
+    #d7b07a 75%,
+    transparent
+  );
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 8px rgba(215, 176, 122, 0.6),
+    0 0 18px rgba(215, 176, 122, 0.2);
+
+  transform: translateX(var(--indicator-x));
+
+  opacity: var(--indicator-opacity);
+
+  pointer-events: none;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+
+/* =========================================
+   PREMIUM REGISTRATION BUTTON
+   ========================================= */
+
+.navbar-register {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 130px;
+  padding: 12px 22px;
+
+  color: var(--color-text-primary);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border: 1px solid rgba(215, 176, 122, 0.5);
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* Moving glass reflection */
+
+.navbar-register::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 75%
+  );
+
+  transform: translateX(-110%);
+
+  pointer-events: none;
+
+  transition: transform 0.65s ease;
+}
+
+.navbar-register:hover::before {
+  transform: translateX(110%);
+}
+
+.navbar-register:hover {
+  border-color: var(--color-gold);
+
+  box-shadow:
+    0 0 24px rgba(215, 176, 122, 0.2);
+
+  transform: translateY(-2px);
+}
+
+.navbar-register svg {
+  transition: transform 0.3s ease;
+}
+
+.navbar-register:hover svg {
+  transform: translate(2px, -2px);
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION CONTROL
+   ========================================= */
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE NAVIGATION
+   ========================================= */
+
+@media (max-width: 1100px) {
+
+  .navbar {
+    min-height: 70px;
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    color: var(--color-chrome);
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    cursor: pointer;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+
+    top: calc(100% + 12px);
+    left: 16px;
+    right: 16px;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+
+    padding: 24px;
+
+    background: linear-gradient(
+      145deg,
+      #202023,
+      #0c0c0e
+    );
+
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+  }
+
+  .navbar-link-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .navbar-link {
+    padding: 12px 14px;
+
+    border-radius: 10px;
+  }
+
+  .navbar-link.active {
+    color: var(--color-gold);
+
+    background: rgba(215, 176, 122, 0.07);
+
+    box-shadow:
+      inset 2px 0 var(--color-gold);
+  }
+
+  .navbar-indicator {
+    display: none;
+  }
+
+  .navbar-register {
+    width: 100%;
+  }
+
+
+  /* Smooth mobile menu entrance */
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .navbar-links.is-open {
+      animation: mobile-menu-enter 0.3s ease-out both;
+    }
+  }
+}
+
+@keyframes mobile-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navbar-brand,
+  .navbar-link,
+  .navbar-indicator,
+  .navbar-register,
+  .navbar-register::before,
+  .navbar-register svg {
+    transition: none;
+  }
+
+  .navbar-register:hover,
+  .navbar-register:hover svg {
+    transform: none;
+  }
+}

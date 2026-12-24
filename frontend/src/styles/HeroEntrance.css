@@ -1,0 +1,245 @@
+/* =========================================
+   TECHVENTURE
+   University Branding and Hero Entrance
+   ========================================= */
+
+
+/* University branding */
+
+.tv-app-content .hero-university {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.tv-app-content .hero-university-logo {
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.hero-university-copy {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 6px;
+}
+
+.tv-app-content .hero-university .hero-university-name {
+  display: block;
+
+  color: #d9dde0;
+
+  font-size: clamp(12px, 1.2vw, 18px);
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+.tv-app-content .hero-university .hero-university-presents {
+  display: block;
+
+  color: #d7b07a;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   WAIT FOR THE INTRODUCTION
+   ========================================= */
+
+/* Hide the hero while the intro covers the website */
+
+.tv-app-content[data-intro-stage='cover']
+  .hero-content > *,
+
+.tv-app-content[data-intro-stage='cover']
+  .hero-visual {
+  opacity: 0;
+
+  animation: none !important;
+}
+
+
+/* =========================================
+   HOMEPAGE ENTRANCE SEQUENCE
+   ========================================= */
+
+/* Start the reveal as the loading screen dissolves */
+
+.tv-app-content:not([data-intro-stage='cover'])
+  .hero-content > :is(
+    .hero-university,
+    .hero-title,
+    .hero-year,
+    .hero-tagline,
+    .hero-description,
+    .hero-actions
+  ) {
+  animation: tvHomeEntrance 1100ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    var(--entrance-delay, 0ms)
+    backwards;
+}
+
+
+/* University identity enters first */
+
+.hero-university {
+  --entrance-delay: 70ms;
+}
+
+
+/* Main title enters second */
+
+.hero-title {
+  --entrance-delay: 180ms;
+}
+
+.hero-year {
+  --entrance-delay: 300ms;
+}
+
+.hero-tagline {
+  --entrance-delay: 400ms;
+}
+
+.hero-description {
+  --entrance-delay: 500ms;
+}
+
+.hero-actions {
+  --entrance-delay: 600ms;
+}
+
+
+/* Special cinematic reveal for the event title */
+
+.tv-app-content:not([data-intro-stage='cover'])
+  .hero-content > .hero-title {
+  animation: tvHomeTitleEntrance 1200ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    180ms backwards;
+}
+
+
+/* AI character and orbital interface */
+
+.tv-app-content:not([data-intro-stage='cover'])
+  .hero-visual {
+  animation: tvAIEntrance 1450ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    120ms backwards;
+}
+
+
+/* =========================================
+   ENTRANCE ANIMATION KEYFRAMES
+   ========================================= */
+
+@keyframes tvHomeEntrance {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+
+@keyframes tvHomeTitleEntrance {
+  from {
+    opacity: 0;
+    translate: 0 25px;
+
+    clip-path: inset(-10% 100% -10% 0);
+  }
+
+  to {
+    opacity: 1;
+    translate: none;
+
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+
+@keyframes tvAIEntrance {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 30px 0;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    scale: none;
+    translate: none;
+    filter: none;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .tv-app-content .hero-university {
+    gap: 12px;
+  }
+
+  .tv-app-content .hero-university-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tv-app-content .hero-university .hero-university-name {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .tv-app-content .hero-university .hero-university-presents {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tv-app-content .hero-content > *,
+  .tv-app-content .hero-visual {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* Support our existing Pause Animations button */
+
+.app-shell[data-motion='paused'] .hero-content > *,
+.app-shell[data-motion='paused'] .hero-visual {
+  opacity: 1 !important;
+  animation: none !important;
+}

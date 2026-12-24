@@ -1,0 +1,323 @@
+/* =========================================
+   TECHVENTURE — FINAL RESPONSIVE OPTIMIZATION
+   ========================================= */
+
+#root,
+.app-shell,
+#main-content,
+.layout-page {
+  min-width: 0;
+}
+
+.info-page,
+.footer-column,
+.footer-brand-column {
+  overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.skip-link {
+  position: fixed;
+
+  top: 12px;
+  left: 12px;
+  z-index: 999;
+
+  padding: 14px 22px;
+
+  color: var(--color-obsidian);
+  background: var(--color-gold);
+
+  border-radius: 10px;
+
+  font-weight: 600;
+
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+
+/* Improve keyboard focus visibility */
+
+.navbar-link:focus-visible,
+.glass-button:focus-visible,
+.event-card:focus-visible,
+.form-add-button:focus-visible,
+.form-remove-button:focus-visible,
+.footer-column a:focus-visible,
+.footer-motion-toggle:focus-visible {
+
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   TOUCH-FRIENDLY INTERACTIVE CONTROLS
+   ========================================= */
+
+.glass-button,
+.navbar-register,
+.form-add-button,
+.form-remove-button,
+.mobile-menu-toggle {
+  min-height: 44px;
+}
+
+.mobile-menu-toggle {
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   FOOTER MOTION PREFERENCE CONTROL
+   ========================================= */
+
+.footer-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 10px 14px;
+
+  color: var(--color-text-secondary);
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.footer-motion-toggle:hover,
+.footer-motion-toggle[aria-pressed="true"] {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+
+/* =========================================
+   USER-CONTROLLED ANIMATION PREFERENCE
+   ========================================= */
+
+.app-shell[data-motion="paused"] *,
+.app-shell[data-motion="paused"] *::before,
+.app-shell[data-motion="paused"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html:has(.app-shell[data-motion="paused"]) {
+  scroll-behavior: auto;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  .navbar {
+    gap: 20px;
+  }
+
+  .footer-brand > div {
+    min-width: 0;
+  }
+
+  .footer-brand-title {
+    overflow-wrap: anywhere;
+  }
+
+  .registration-form .form-field input,
+  .registration-form .form-field select,
+  .registration-form .form-field textarea {
+    min-width: 0;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .navbar {
+    gap: 12px;
+  }
+
+  .navbar-brand {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+
+  .hero-container {
+    gap: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(24px, 10.4cqi, 65px);
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .hero-character {
+    inset: 0 -2% -6% 2%;
+  }
+
+  .orbit-widget {
+    max-width: 46%;
+  }
+
+  .widget-description {
+    overflow-wrap: break-word;
+  }
+
+  .event-card-title,
+  .info-title,
+  .info-section-title {
+    overflow-wrap: break-word;
+  }
+
+  .footer-brand-title {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+
+  .footer-column {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .footer-column a {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 36px;
+
+    overflow-wrap: anywhere;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .form-team-summary {
+    min-width: 0;
+  }
+
+  .form-team-summary > div {
+    min-width: 0;
+  }
+
+  .form-panel {
+    min-width: 0;
+  }
+
+  .resume-file-details {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES
+   ========================================= */
+
+@media (max-width: 380px) {
+
+  .hero-university {
+    gap: 10px;
+  }
+
+  .hero-title {
+    letter-spacing: -0.045em;
+  }
+
+  .hero-actions .glass-button {
+    padding-inline: 12px;
+  }
+
+  .orbit-widget {
+    padding: 8px 10px;
+  }
+
+  .widget-title {
+    font-size: 11px;
+  }
+
+  .widget-description {
+    font-size: 10px;
+  }
+
+  .event-card-content {
+    width: 68%;
+  }
+
+  .registration-form .form-panel {
+    padding: 16px;
+  }
+
+  .form-team-summary {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .team-size-count {
+    padding-left: 8px;
+    font-size: 17px;
+  }
+
+  .footer-brand img {
+    width: 44px;
+  }
+}
+
+
+/* =========================================
+   SYSTEM ACCESSIBILITY PREFERENCES
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .footer-motion-toggle {
+    display: none;
+  }
+}

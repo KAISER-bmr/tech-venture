@@ -1,0 +1,287 @@
+/* =========================================
+   TECHVENTURE — SHARED INFORMATION PAGES
+
+   Reusable styles for About, Sponsors,
+   FAQs and individual event pages.
+   ========================================= */
+
+.info-page {
+  padding-block: clamp(48px, 7vw, 100px);
+}
+
+
+/* =========================================
+   PAGE INTRODUCTION
+   ========================================= */
+
+.info-hero {
+  position: relative;
+
+  max-width: 1000px;
+  padding-bottom: 60px;
+}
+
+.info-eyebrow {
+  margin: 0 0 24px;
+
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.info-title {
+  margin: 0 0 24px;
+
+  color: var(--color-chrome);
+  font-size: clamp(36px, 5.5vw, 76px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.info-title span {
+  background: linear-gradient(
+    135deg,
+    #f0d8b5,
+    #d7b07a,
+    #a47e4c
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.info-description {
+  max-width: 760px;
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.8;
+}
+
+.info-action {
+  gap: 12px;
+  margin-top: 28px;
+}
+
+
+/* =========================================
+   INFORMATION SECTIONS
+   ========================================= */
+
+.info-section {
+  padding-block: 40px;
+
+  border-top: 1px solid var(--color-border);
+
+  scroll-margin-top: 100px;
+}
+
+.info-section-title {
+  margin: 0 0 24px;
+
+  color: var(--color-chrome);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.info-body-text {
+  max-width: 900px;
+
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+
+/* =========================================
+   RESPONSIVE INFORMATION GRID
+   ========================================= */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+
+/* Reusable liquid glass information panels */
+
+.info-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 28px;
+
+  background: linear-gradient(
+    145deg,
+    #19191c,
+    #0c0c0e
+  );
+
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.2);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.info-panel:hover {
+  border-color: rgba(215, 176, 122, 0.3);
+
+  box-shadow: 0 0 25px rgba(215, 176, 122, 0.05);
+}
+
+
+/* Subtle champagne gold background illumination */
+
+.info-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at top right,
+    rgba(215, 176, 122, 0.06),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+.info-panel h3 {
+  margin: 0 0 16px;
+
+  color: var(--color-chrome);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.info-panel p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.info-icon {
+  margin-bottom: 20px;
+  color: var(--color-gold);
+}
+
+
+/* =========================================
+   INFORMATION LISTS
+   ========================================= */
+
+.info-list {
+  margin: 0;
+  padding-left: 22px;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.info-list li {
+  padding-block: 8px;
+}
+
+.info-list li::marker {
+  color: var(--color-gold);
+}
+
+
+/* =========================================
+   INTERNAL PAGE HYPERLINKS
+   ========================================= */
+
+.info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 24px;
+
+  color: var(--color-gold);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.info-link svg {
+  transition: transform 0.3s ease;
+}
+
+.info-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .info-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .info-title {
+    letter-spacing: -1px;
+  }
+
+  .info-hero {
+    padding-bottom: 32px;
+  }
+
+  .info-section {
+    padding-block: 28px;
+  }
+
+  .info-panel {
+    padding: 22px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .info-panel,
+  .info-link svg {
+    transition: none;
+  }
+
+  .info-link:hover svg {
+    transform: none;
+  }
+}

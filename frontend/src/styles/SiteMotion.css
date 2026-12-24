@@ -1,0 +1,17 @@
+/* =========================================
+   TECHVENTURE — GLOBAL SCROLL EXPERIENCE
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+}

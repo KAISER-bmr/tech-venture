@@ -1,0 +1,418 @@
+/* =========================================
+   TECHVENTURE — INTERACTIVE SPATIAL CARDS
+   ========================================= */
+
+.event-cards-section {
+  padding-block: 12px 60px;
+  scroll-margin-top: 100px;
+}
+
+.event-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+
+/* =========================================
+   CURSOR TRACKING CONFIGURATION
+   ========================================= */
+
+.event-card-slot {
+  min-width: 0;
+
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+}
+
+
+/* Individual event lighting */
+
+.event-card--startup-conclave {
+  --card-accent: 215 176 122;
+}
+
+.event-card--hackathon {
+  --card-accent: 220 20 60;
+}
+
+.event-card--job-fair {
+  --card-accent: 217 221 224;
+}
+
+
+/* =========================================
+   PREMIUM GLASS CARD SURFACE
+   ========================================= */
+
+.event-cards-grid .event-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 240px;
+  height: 100%;
+  padding: 28px;
+
+  background:
+    linear-gradient(
+      140deg,
+      #232325 0%,
+      #111113 45%,
+      #09090b 75%,
+      #151014
+    ) padding-box,
+    linear-gradient(
+      135deg,
+      #68686d,
+      #29292d 35%,
+      #382d27 70%,
+      rgb(var(--card-accent) / 0.65)
+    ) border-box;
+
+  border: 1px solid transparent;
+  border-radius: 24px;
+
+  box-shadow:
+    inset 0 1px 12px rgba(255, 255, 255, 0.055),
+    0 15px 40px rgba(0, 0, 0, 0.35);
+
+  transform-origin: center;
+
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+
+/* =========================================
+   EVENT-SPECIFIC ARTWORK
+   ========================================= */
+
+.event-card-artwork {
+  position: absolute;
+
+  right: -5%;
+  bottom: -5%;
+  z-index: 1;
+
+  width: 58%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  opacity: 0.85;
+
+  filter: drop-shadow(
+    0 0 15px rgb(var(--card-accent) / 0.12)
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20%
+  );
+
+  pointer-events: none;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+
+/* =========================================
+   CURSOR-FOLLOWING LIGHT REFLECTION
+   ========================================= */
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    radial-gradient(
+      280px circle at
+      var(--pointer-x)
+      var(--pointer-y),
+      rgb(var(--card-accent) / 0.18),
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(10, 10, 12, 0.85),
+      rgba(10, 10, 12, 0.35) 55%,
+      transparent 80%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   ILLUMINATED METALLIC BORDER
+   ========================================= */
+
+@supports (mask-composite: exclude) {
+
+  .event-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    padding: 1px;
+    border-radius: inherit;
+
+    background: radial-gradient(
+      240px circle at
+      var(--pointer-x)
+      var(--pointer-y),
+      rgb(var(--card-accent) / 0.95),
+      transparent 75%
+    );
+
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+
+    mask-composite: exclude;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+  }
+}
+
+
+/* =========================================
+   EVENT CARD CONTENT
+   ========================================= */
+
+.event-card-content {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 65%;
+  min-width: 0;
+}
+
+
+/* Compact premium event icon */
+
+.event-card-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 18px;
+
+  color: var(--color-gold);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border: 1px solid rgba(215, 176, 122, 0.3);
+  border-radius: 12px;
+
+  box-shadow:
+    inset 0 1px 6px rgba(215, 176, 122, 0.1);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+/* Event title */
+
+.event-card-title {
+  margin: 0 0 10px;
+
+  color: var(--color-chrome);
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.event-card-tagline {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* Explore event hyperlink */
+
+.event-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 24px;
+
+  color: var(--color-gold);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.event-card-link svg {
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
+
+/* =========================================
+   INTERACTIVE DESKTOP EFFECTS
+   ========================================= */
+
+@media (hover: hover)
+  and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  .event-card-slot:hover {
+    position: relative;
+    z-index: 5;
+  }
+
+  .event-cards-grid .event-card-slot:hover .event-card {
+
+    transform:
+      perspective(900px)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y))
+      translateY(-4px);
+
+    box-shadow:
+      0 20px 45px rgba(0, 0, 0, 0.45),
+      0 0 30px rgb(var(--card-accent) / 0.12);
+  }
+
+  .event-card-slot:hover .event-card::after {
+    opacity: 1;
+  }
+
+  .event-card-slot:hover .event-card-artwork {
+    transform: scale(1.08) translateY(-6px);
+    opacity: 1;
+  }
+
+  .event-card-slot:hover .event-card-icon {
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 0 18px rgb(var(--card-accent) / 0.18);
+  }
+
+  .event-card-slot:hover .event-card-link svg {
+    transform: translate(4px, -4px);
+  }
+}
+
+
+/* Keyboard navigation */
+
+.event-card:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET LAYOUT
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  .event-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event-card-slot:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .event-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .event-card-slot:last-child {
+    grid-column: auto;
+  }
+
+  .event-cards-grid .event-card {
+    min-height: 215px;
+    padding: 22px;
+
+    border-radius: 18px;
+  }
+
+  .event-card-content {
+    width: 65%;
+  }
+
+  .event-card-title {
+    font-size: 23px;
+  }
+
+  .event-card-artwork {
+    width: 55%;
+    right: -7%;
+  }
+
+  .event-card-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .event-card-link {
+    margin-top: 18px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .event-card,
+  .event-card::after,
+  .event-card-artwork,
+  .event-card-icon,
+  .event-card-link svg {
+    transition: none;
+  }
+}

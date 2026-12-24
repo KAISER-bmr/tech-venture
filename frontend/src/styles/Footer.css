@@ -1,0 +1,270 @@
+/* =========================================
+   TECHVENTURE — SHARED FOOTER
+   ========================================= */
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+
+  padding-top: 64px;
+
+  background: linear-gradient(
+    180deg,
+    #101012,
+    #070707
+  );
+
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* Soft champagne gold lighting */
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at top left,
+    rgba(215, 176, 122, 0.04),
+    transparent 50%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   FOOTER GRID LAYOUT
+   ========================================= */
+
+.footer-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 1.2fr);
+
+  gap: 40px;
+  padding-bottom: 48px;
+}
+
+
+/* =========================================
+   UNIVERSITY AND EVENT BRANDING
+   ========================================= */
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-brand img {
+  width: 58px;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-university {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.footer-brand-title {
+  display: block;
+
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #93989f,
+    #eeeeee
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-tagline {
+  margin-top: 20px;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-top: 20px;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer-location svg {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+
+/* =========================================
+   FOOTER NAVIGATION COLUMNS
+   ========================================= */
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer-column h2 {
+  margin: 0 0 8px;
+
+  color: var(--color-chrome);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.footer-column a {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+
+  transition: color 0.25s ease;
+}
+
+.footer-column a:hover {
+  color: var(--color-gold);
+}
+
+
+/* Contact information */
+
+.footer-contact {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* Registration hyperlink */
+
+.footer-column .footer-register-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.footer-register-link svg {
+  transition: transform 0.3s ease;
+}
+
+.footer-register-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+
+/* =========================================
+   BOTTOM FOOTER
+   ========================================= */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-block: 24px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-bottom p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET LAYOUT
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .site-footer {
+    padding-top: 40px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .footer-brand-column {
+    grid-column: 1 / -1;
+  }
+
+  .footer-column:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer-column a,
+  .footer-register-link svg {
+    transition: none;
+  }
+
+  .footer-register-link:hover svg {
+    transform: none;
+  }
+}
