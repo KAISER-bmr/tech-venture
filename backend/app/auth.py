@@ -1,7 +1,7 @@
 import hashlib, hmac, secrets
 from datetime import datetime, timedelta, timezone
 from fastapi import Depends, Request
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 from .config import settings
 from .db import get_db
@@ -29,6 +29,7 @@ def login(db: Session, email: str, password: str, ip: str) -> tuple[str, datetim
     a = db.scalar(select(Admin).where(Admin.email == email, Admin.is_active))
     if not (verify_password(password, a.password_hash if a else DUMMY) and a):
         raise ApiError(401, "invalid_credentials", "Incorrect email or password.")
+    db.execute(delete(AdminSession).where(AdminSession.expires_at < func.now()))
     tok, exp = secrets.token_urlsafe(32), datetime.now(timezone.utc) + timedelta(hours=settings.session_hours)
     db.add(AdminSession(token_hash=token_hash(tok), admin_id=a.id, expires_at=exp)); db.commit()
     return tok, exp, a.role

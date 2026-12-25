@@ -1,7 +1,7 @@
 import re
 from datetime import datetime
 from typing import Annotated, Literal
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, StringConstraints as SC, model_validator
+from pydantic import AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field, StringConstraints as SC, model_validator
 
 def _phone(v):
     if not isinstance(v, str): return v
@@ -105,3 +105,10 @@ class LoginIn(Strict):
 class StatusIn(Strict):
     status: Literal["under_review", "approved", "rejected", "cancelled"]
     note: Annotated[str, SC(max_length=500)] | None = None
+
+class EventPatch(Strict):
+    registration_state: Literal["draft", "open", "closed"] | None = None
+    opens_at: AwareDatetime | None = None
+    closes_at: AwareDatetime | None = None
+    min_team_size: int | None = Field(default=None, ge=1, le=20)
+    max_team_size: int | None = Field(default=None, ge=1, le=20)

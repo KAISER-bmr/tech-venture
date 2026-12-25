@@ -42,12 +42,14 @@ class AdminSession(Base):
 
 class Event(Base):
     __tablename__ = "events"
-    __table_args__ = (Check("min_team_size >= 1 and max_team_size >= min_team_size", "team_size"),)
+    __table_args__ = (Check("min_team_size >= 1 and max_team_size >= min_team_size", "team_size"),
+                      Check("registration_state in ('draft','open','closed')", "registration_state"))
     id: Mapped[int] = col(primary_key=True)
     code: Mapped[str] = col(String(20), unique=True)
     name: Mapped[str]
     min_team_size: Mapped[int]
     max_team_size: Mapped[int]
+    registration_state: Mapped[str] = col(server_default="draft")  # closed until an organizer opens it
     opens_at: Mapped[datetime | None]
     closes_at: Mapped[datetime | None]
 
@@ -59,6 +61,7 @@ class Registration(Base):
         trgm("ix_registrations_college_trgm", "college"))
     id: Mapped[int] = col(BigInteger, primary_key=True)
     public_id: Mapped[str] = col(String(24), unique=True)
+    lookup_token: Mapped[str] = col(String(32), unique=True)  # secret; the only key for the public status lookup
     kind: Mapped[str]
     status: Mapped[str] = col(server_default="submitted", index=True)
     city: Mapped[str] = col(index=True)
@@ -202,3 +205,14 @@ class IdCounter(Base):
     prefix: Mapped[str] = col(String(8), primary_key=True)
     year: Mapped[int] = col(primary_key=True)
     value: Mapped[int]
+
+class Upload(Base):
+    """Every presigned upload we issue. A key works once: issued -> attached."""
+    __tablename__ = "uploads"
+    __table_args__ = (Check("kind in ('resume','pitch_deck')", "kind"), Check("state in ('issued','attached')", "state"))
+    id: Mapped[int] = col(primary_key=True)
+    s3_key: Mapped[str] = col(unique=True)
+    kind: Mapped[str]
+    state: Mapped[str] = col(server_default="issued")
+    expires_at: Mapped[datetime]
+    created_at: Mapped[datetime] = now()

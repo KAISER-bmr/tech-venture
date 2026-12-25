@@ -37,7 +37,8 @@ def test_team_flows():
     assert post(team(("hackathon",), people=(5,))).status_code == 422  # hackathon needs 2+
     r = post(team(("startup", "hackathon"), people=(10, 11), name="Both")).json()["data"]
     assert r["events"] == ["startup", "hackathon"]
-    assert c.get(f"/api/registrations/{r['registration_id']}").json()["data"]["status"] == "submitted"
+    assert c.get(f"/api/registrations/{r['status_token']}").json()["data"]["status"] == "submitted"
+    assert c.get(f"/api/registrations/{r['registration_id']}").status_code == 404  # the readable ID is not a key
     assert c.get("/api/registrations/nope").status_code == 404
 
 def test_validation():

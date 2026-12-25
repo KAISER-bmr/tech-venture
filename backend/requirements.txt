@@ -4,6 +4,4 @@ sqlalchemy>=2,<3
 alembic
 psycopg[binary]
 pydantic-settings
-pytest
-httpx
 boto3

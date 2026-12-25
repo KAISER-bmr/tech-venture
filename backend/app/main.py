@@ -8,11 +8,13 @@ from starlette.exceptions import HTTPException
 from .config import settings
 from .db import SessionLocal
 from .errors import ApiError
+from .limits import BodyLimit
 from .routes import admin, public
 
 log = logging.getLogger("techventure")
-app = FastAPI(title="TECHVENTURE API", version="0.3.0")
+app = FastAPI(title="TECHVENTURE API", version="0.4.0")
 app.include_router(public); app.include_router(admin)
+app.add_middleware(BodyLimit)
 
 @app.middleware("http")
 async def observe(request: Request, call_next):
@@ -52,7 +54,8 @@ async def _val(_: Request, e: RequestValidationError):  # never echo the input b
                [{"field": ".".join(map(str, x["loc"][1:])), "message": x["msg"]} for x in e.errors()])
 
 @app.exception_handler(HTTPException)
-async def _http(_: Request, e: HTTPException): return err(e.status_code, "http_error", str(e.detail))
+async def _http(_: Request, e: HTTPException):
+    return err(e.status_code, {413: "payload_too_large", 404: "not_found", 405: "method_not_allowed"}.get(e.status_code, "http_error"), str(e.detail))
 
 @app.exception_handler(Exception)
 async def _any(request: Request, e: Exception):

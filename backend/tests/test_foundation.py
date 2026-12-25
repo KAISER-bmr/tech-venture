@@ -12,7 +12,7 @@ from app import models as m
 client = TestClient(app)
 
 def team(db, public_id="T1"):
-    r = m.Registration(public_id=public_id, kind="team", city="c", state="s", country="IN",
+    r = m.Registration(public_id=public_id, lookup_token=public_id + "-tok", kind="team", city="c", state="s", country="IN",
                        college="x", consented_at=datetime.now(timezone.utc))
     db.add(r); db.flush()
     db.add(m.Team(registration_id=r.id, name="n")); db.flush()

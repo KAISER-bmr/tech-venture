@@ -22,7 +22,7 @@ def presign_upload(kind: str) -> dict:
     key = f"pending/{uuid.uuid4().hex}.pdf"
     try:  # S3 itself rejects wrong types and oversized files: the limits are signed into the form
         post = _s3().generate_presigned_post(settings.s3_bucket, key, Fields={"Content-Type": "application/pdf"},
-            Conditions=[{"Content-Type": "application/pdf"}, ["content-length-range", 1, LIMITS[kind]]], ExpiresIn=600)
+            Conditions=[{"Content-Type": "application/pdf"}, ["content-length-range", 1, LIMITS[kind]]], ExpiresIn=300)
     except BotoCoreError: raise OFF
     return {"key": key, "url": post["url"], "fields": post["fields"], "max_bytes": LIMITS[kind]}
 
@@ -31,16 +31,22 @@ def verify_and_copy(key: str, kind: str) -> tuple[str, int]:
     if not enabled(): raise OFF
     s3, b = _s3(), settings.s3_bucket
     try:
-        size = s3.head_object(Bucket=b, Key=key)["ContentLength"]
-        magic = s3.get_object(Bucket=b, Key=key, Range="bytes=0-4")["Body"].read()
+        head = s3.head_object(Bucket=b, Key=key)
+        etag, size = head["ETag"], head["ContentLength"]
+        magic = s3.get_object(Bucket=b, Key=key, Range="bytes=0-4", IfMatch=etag)["Body"].read()
     except ClientError:
         raise ApiError(422, "upload_missing", "The uploaded file was not found. Please upload it again.")
     except BotoCoreError: raise OFF
     if size > LIMITS[kind] or not magic.startswith(b"%PDF-"):
         raise ApiError(422, "upload_invalid", "The file must be a PDF within the size limit.")
     final = key.replace("pending/", "documents/", 1)
-    try: s3.copy_object(Bucket=b, Key=final, CopySource={"Bucket": b, "Key": key})
-    except (ClientError, BotoCoreError): raise OFF
+    try:  # only copy the exact version we checked; a re-upload in between makes S3 refuse
+        s3.copy_object(Bucket=b, Key=final, CopySource={"Bucket": b, "Key": key}, CopySourceIfMatch=etag)
+    except ClientError as e:
+        if e.response.get("Error", {}).get("Code") in ("PreconditionFailed", "412"):
+            raise ApiError(422, "upload_invalid", "The uploaded file changed while it was being checked. Please upload it again.")
+        raise OFF
+    except BotoCoreError: raise OFF
     return final, size
 
 def download_url(key: str) -> str:

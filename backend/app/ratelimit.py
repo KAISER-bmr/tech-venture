@@ -9,9 +9,12 @@ from .errors import ApiError
 _hits: dict[str, deque] = {}
 _lock = threading.Lock()
 
-def client_ip(r: Request) -> str:  # the ALB appends the real client address last, so earlier entries (forgeable) are ignored
-    xff = r.headers.get("x-forwarded-for")
-    return xff.split(",")[-1].strip() if xff else (r.client.host if r.client else "unknown")
+def client_ip(r: Request) -> str:
+    """Never trust X-Forwarded-For blindly: anyone can send it. With TRUSTED_PROXY_HOPS=n only the n-th entry from the
+    right (added by our own proxies) counts. Fewer entries than expected, or n=0, means use the socket address."""
+    peer, n = (r.client.host if r.client else "unknown"), settings.trusted_proxy_hops
+    parts = [x.strip() for x in r.headers.get("x-forwarded-for", "").split(",") if x.strip()]
+    return parts[-n] if n > 0 and len(parts) >= n else peer
 
 def hit(key: str, limit: int, window: int = 60) -> None:
     now = time.monotonic()
