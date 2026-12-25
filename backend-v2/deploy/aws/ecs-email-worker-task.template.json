@@ -1,0 +1,36 @@
+{
+  "family": "techventure-email-worker",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "REPLACE_WITH_ECS_EXECUTION_ROLE_ARN",
+  "taskRoleArn": "REPLACE_WITH_SES_ONLY_TASK_ROLE_ARN",
+  "containerDefinitions": [{
+    "name": "email-worker",
+    "image": "REPLACE_WITH_ECR_IMAGE_IMMUTABLE_TAG",
+    "command": ["python", "-m", "app.worker"],
+    "essential": true,
+    "environment": [
+      {"name": "ENVIRONMENT", "value": "production"},
+      {"name": "CORS_ORIGINS", "value": "https://REPLACE_WITH_FRONTEND_HOST"},
+      {"name": "EMAIL_MODE", "value": "ses"},
+      {"name": "AWS_REGION", "value": "ap-south-1"},
+      {"name": "SES_SENDER_EMAIL", "value": "REPLACE_WITH_VERIFIED_SENDER"},
+      {"name": "DB_POOL_SIZE", "value": "2"},
+      {"name": "DB_MAX_OVERFLOW", "value": "1"}
+    ],
+    "secrets": [
+      {"name": "DATABASE_URL", "valueFrom": "REPLACE_WITH_DATABASE_URL_SECRET_ARN"},
+      {"name": "RECEIPT_SECRET", "valueFrom": "REPLACE_WITH_RECEIPT_SECRET_ARN"}
+    ],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/techventure-email-worker",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "worker"
+      }
+    }
+  }]
+}

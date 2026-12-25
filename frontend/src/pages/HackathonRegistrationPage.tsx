@@ -16,10 +16,12 @@ import ParticipantFields from '../components/ParticipantFields'
 import {
   createEmptyParticipant,
   validateParticipant,
+  MIN_HACKATHON_TEAM_SIZE,
   MAX_HACKATHON_TEAM_SIZE,
 } from '../data/registration'
 
 import type { Participant } from '../data/registration'
+import { participantPayload, useRegistrationRequest } from '../lib/registrationApi'
 
 import '../styles/InfoPages.css'
 import '../styles/RegistrationForm.css'
@@ -45,6 +47,8 @@ function HackathonRegistrationPage() {
   const [members, setMembers] = useState<TeamMember[]>([])
 
   const [notice, setNotice] = useState<FormNotice | null>(null)
+  const [consent, setConsent] = useState(false)
+  const { busy, submit } = useRegistrationRequest()
 
   const nextMemberId = useRef(1)
 
@@ -106,9 +110,10 @@ function HackathonRegistrationPage() {
 
 
   // Validate registration details
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
     event.preventDefault()
+    if (busy) return
 
     if (teamName.trim() === '') {
 
@@ -117,6 +122,11 @@ function HackathonRegistrationPage() {
         message: 'Please enter a valid team name.',
       })
 
+      return
+    }
+
+    if (teamSize < MIN_HACKATHON_TEAM_SIZE || teamSize > MAX_HACKATHON_TEAM_SIZE) {
+      setNotice({ type: 'error', message: 'Hackathon teams must have 2–4 participants, including the leader.' })
       return
     }
 
@@ -145,10 +155,25 @@ function HackathonRegistrationPage() {
       }
     }
 
-    setNotice({
-      type: 'info',
-      message: 'Details validated. No registration has been submitted.',
-    })
+    if (!consent) {
+      setNotice({ type: 'error', message: 'Please confirm your consent before submitting.' })
+      return
+    }
+
+    try {
+      setNotice(null)
+      await submit('hackathon', {
+        team_name: teamName.trim(),
+        leader: participantPayload(leader),
+        members: members.map((member) => participantPayload(member.details)),
+        consent,
+      })
+    } catch (error) {
+      setNotice({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'Registration failed. Please retry.',
+      })
+    }
   }
 
   return (
@@ -192,7 +217,7 @@ function HackathonRegistrationPage() {
             <strong>Team Registration</strong>
 
             <p>
-              Maximum 4 participants, including the leader.
+              2–4 participants, including the leader.
             </p>
 
           </div>
@@ -206,11 +231,12 @@ function HackathonRegistrationPage() {
         <form
           className="registration-form"
           onSubmit={handleSubmit}
+          aria-busy={busy}
           onChange={() => setNotice(null)}
         >
 
           {/* Team information */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>Team Information</legend>
 
@@ -238,7 +264,7 @@ function HackathonRegistrationPage() {
           </fieldset>
 
           {/* Team leader */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>Team Leader</legend>
 
@@ -255,6 +281,7 @@ function HackathonRegistrationPage() {
             <fieldset
               key={member.id}
               className="form-panel"
+              disabled={busy}
             >
 
               <legend>
@@ -290,7 +317,7 @@ function HackathonRegistrationPage() {
             type="button"
             className="form-add-button"
             onClick={addMember}
-            disabled={!canAddMember}
+            disabled={!canAddMember || busy}
           >
 
             <Plus size={20} aria-hidden="true" />
@@ -300,6 +327,19 @@ function HackathonRegistrationPage() {
               : 'Maximum Team Size Reached'}
 
           </button>
+
+          <fieldset className="form-panel" disabled={busy}>
+            <legend>Consent *</legend>
+            <label>
+              <input
+                type="checkbox"
+                checked={consent}
+                required
+                onChange={(event) => setConsent(event.target.checked)}
+              />
+              {' '}I confirm that I and every listed participant agree to share these details with the event organizers for registration and event communication.
+            </label>
+          </fieldset>
 
           {/* Registration feedback */}
           {notice && (
@@ -318,8 +358,9 @@ function HackathonRegistrationPage() {
             <button
               type="submit"
               className="glass-button form-submit-button"
+              disabled={busy}
             >
-              Validate Details
+              {busy ? 'Submitting…' : 'Submit Registration'}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
 

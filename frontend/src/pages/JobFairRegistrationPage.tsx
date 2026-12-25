@@ -20,6 +20,7 @@ import {
 } from '../data/registration'
 
 import type { Participant } from '../data/registration'
+import { participantPayload, useRegistrationRequest } from '../lib/registrationApi'
 
 import '../styles/InfoPages.css'
 import '../styles/RegistrationForm.css'
@@ -43,6 +44,8 @@ function JobFairRegistrationPage() {
 
   const [notice, setNotice] =
     useState<FormNotice | null>(null)
+  const [consent, setConsent] = useState(false)
+  const { busy, submit } = useRegistrationRequest()
 
   const resumeInput = useRef<HTMLInputElement>(null)
 
@@ -105,9 +108,10 @@ function JobFairRegistrationPage() {
 
 
   // Validate registration details
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
     event.preventDefault()
+    if (busy) return
 
     const participantError = validateParticipant(
       participant,
@@ -134,10 +138,23 @@ function JobFairRegistrationPage() {
       return
     }
 
-    setNotice({
-      type: 'info',
-      message: 'Details validated. No registration has been submitted.',
-    })
+    if (!consent) {
+      setNotice({ type: 'error', message: 'Please confirm your consent before submitting.' })
+      return
+    }
+
+    try {
+      setNotice(null)
+      await submit('job-fair', {
+        participant: participantPayload(participant),
+        consent,
+      }, resume)
+    } catch (error) {
+      setNotice({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'Registration failed. Please retry.',
+      })
+    }
   }
 
   return (
@@ -174,11 +191,12 @@ function JobFairRegistrationPage() {
         <form
           className="registration-form"
           onSubmit={handleSubmit}
+          aria-busy={busy}
           onChange={() => setNotice(null)}
         >
 
           {/* Participant details */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>Participant Information</legend>
 
@@ -192,7 +210,7 @@ function JobFairRegistrationPage() {
           </fieldset>
 
           {/* Resume upload section */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>Resume</legend>
 
@@ -290,6 +308,19 @@ function JobFairRegistrationPage() {
 
           </fieldset>
 
+          <fieldset className="form-panel" disabled={busy}>
+            <legend>Consent *</legend>
+            <label>
+              <input
+                type="checkbox"
+                checked={consent}
+                required
+                onChange={(event) => setConsent(event.target.checked)}
+              />
+              {' '}I agree to share my details and any selected resume with the event organizers for registration, event communication and recruitment review.
+            </label>
+          </fieldset>
+
           {/* Registration feedback */}
           {notice && (
             <div
@@ -307,8 +338,9 @@ function JobFairRegistrationPage() {
             <button
               type="submit"
               className="glass-button form-submit-button"
+              disabled={busy}
             >
-              Validate Details
+              {busy ? 'Submitting…' : 'Submit Registration'}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
 

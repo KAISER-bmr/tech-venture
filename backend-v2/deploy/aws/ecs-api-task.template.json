@@ -1,0 +1,84 @@
+{
+  "family": "techventure-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "REPLACE_WITH_ECS_EXECUTION_ROLE_ARN",
+  "taskRoleArn": "REPLACE_WITH_ECS_API_TASK_ROLE_ARN",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "REPLACE_WITH_ECR_IMAGE_IMMUTABLE_TAG",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "ENVIRONMENT",
+          "value": "production"
+        },
+        {
+          "name": "CORS_ORIGINS",
+          "value": "https://REPLACE_WITH_FRONTEND_HOST"
+        },
+        {
+          "name": "OPEN_EVENTS",
+          "value": ""
+        },
+        {
+          "name": "ALLOW_SIMPLE_REGISTRATIONS",
+          "value": "false"
+        },
+        {
+          "name": "TRUST_ALB_FORWARDED_FOR",
+          "value": "true"
+        },
+        {
+          "name": "EMAIL_MODE",
+          "value": "disabled"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "ap-south-1"
+        },
+        {
+          "name": "DB_POOL_SIZE",
+          "value": "5"
+        },
+        {
+          "name": "DB_MAX_OVERFLOW",
+          "value": "5"
+        },
+        {
+          "name": "RESUME_BACKEND",
+          "value": "disabled"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "REPLACE_WITH_DATABASE_URL_SECRET_ARN"
+        },
+        {
+          "name": "RECEIPT_SECRET",
+          "valueFrom": "REPLACE_WITH_RECEIPT_SECRET_ARN"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/techventure-api",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}

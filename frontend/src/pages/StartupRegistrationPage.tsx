@@ -17,9 +17,12 @@ import ParticipantFields from '../components/ParticipantFields'
 import {
   createEmptyParticipant,
   validateParticipant,
+  MIN_STARTUP_TEAM_SIZE,
+  MAX_STARTUP_TEAM_SIZE,
 } from '../data/registration'
 
 import type { Participant } from '../data/registration'
+import { participantPayload, useRegistrationRequest, optionalText } from '../lib/registrationApi'
 
 import '../styles/InfoPages.css'
 import '../styles/RegistrationForm.css'
@@ -58,22 +61,27 @@ function StartupRegistrationPage() {
   ])
 
   const [notice, setNotice] = useState<FormNotice | null>(null)
+  const [consent, setConsent] = useState(false)
+  const { busy, submit } = useRegistrationRequest()
 
   const nextMemberId = useRef(2)
+  const canAddMember = members.length + 1 < MAX_STARTUP_TEAM_SIZE
 
 
   // Add a team member
   function addMember() {
+    if (!canAddMember) return
 
     const newMember: TeamMember = {
       id: nextMemberId.current++,
       details: createEmptyParticipant(),
     }
 
-    setMembers((currentMembers) => [
-      ...currentMembers,
-      newMember,
-    ])
+    setMembers((currentMembers) =>
+      currentMembers.length + 1 < MAX_STARTUP_TEAM_SIZE
+        ? [...currentMembers, newMember]
+        : currentMembers
+    )
 
     setNotice(null)
   }
@@ -111,9 +119,10 @@ function StartupRegistrationPage() {
 
 
   // Validate registration details
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
     event.preventDefault()
+    if (busy) return
 
     if (mode === 'team' && teamName.trim() === '') {
 
@@ -122,6 +131,12 @@ function StartupRegistrationPage() {
         message: 'Please enter a valid team name.',
       })
 
+      return
+    }
+
+    if (mode === 'team' &&
+        (members.length + 1 < MIN_STARTUP_TEAM_SIZE || members.length + 1 > MAX_STARTUP_TEAM_SIZE)) {
+      setNotice({ type: 'error', message: 'Startup teams must have 2–4 participants.' })
       return
     }
 
@@ -153,10 +168,30 @@ function StartupRegistrationPage() {
       }
     }
 
-    setNotice({
-      type: 'info',
-      message: 'Details validated. No registration has been submitted.',
-    })
+    if (!consent) {
+      setNotice({ type: 'error', message: 'Please confirm your consent before submitting.' })
+      return
+    }
+
+    try {
+      setNotice(null)
+      await submit('startup-conclave', {
+        mode,
+        team_name: mode === 'team' ? teamName.trim() : null,
+        participant: participantPayload(participant),
+        members: mode === 'team'
+          ? members.map((member) => participantPayload(member.details))
+          : [],
+        startup_name: optionalText(startupName),
+        startup_description: optionalText(startupDescription),
+        consent,
+      })
+    } catch (error) {
+      setNotice({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'Registration failed. Please retry.',
+      })
+    }
   }
 
   return (
@@ -193,11 +228,12 @@ function StartupRegistrationPage() {
         <form
           className="registration-form"
           onSubmit={handleSubmit}
+          aria-busy={busy}
           onChange={() => setNotice(null)}
         >
 
           {/* Registration type */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>Registration Type</legend>
 
@@ -243,7 +279,7 @@ function StartupRegistrationPage() {
 
                   <strong>Team</strong>
 
-                  <span>Register with your startup team.</span>
+                  <span>Register with a team of 2–4 participants.</span>
 
                 </div>
 
@@ -255,7 +291,7 @@ function StartupRegistrationPage() {
 
           {/* Team details */}
           {mode === 'team' && (
-            <fieldset className="form-panel">
+            <fieldset className="form-panel" disabled={busy}>
 
               <legend>Team Information</legend>
 
@@ -284,7 +320,7 @@ function StartupRegistrationPage() {
           )}
 
           {/* Primary participant */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>
               {mode === 'team'
@@ -308,6 +344,7 @@ function StartupRegistrationPage() {
                 <fieldset
                   key={member.id}
                   className="form-panel"
+                  disabled={busy}
                 >
 
                   <legend>
@@ -346,7 +383,7 @@ function StartupRegistrationPage() {
                 onClick={addMember}
               >
                 <Plus size={20} aria-hidden="true" />
-                Add Team Member
+                {canAddMember ? 'Add Team Member' : 'Maximum Team Size Reached'}
               </button>
 
               <p className="form-note" aria-live="polite">
@@ -357,7 +394,7 @@ function StartupRegistrationPage() {
           )}
 
           {/* Optional startup information */}
-          <fieldset className="form-panel">
+          <fieldset className="form-panel" disabled={busy}>
 
             <legend>Startup / Idea Information</legend>
 
@@ -407,6 +444,19 @@ function StartupRegistrationPage() {
 
           </fieldset>
 
+          <fieldset className="form-panel" disabled={busy}>
+            <legend>Consent *</legend>
+            <label>
+              <input
+                type="checkbox"
+                checked={consent}
+                required
+                onChange={(event) => setConsent(event.target.checked)}
+              />
+              {' '}I confirm that I and every listed participant agree to share these details with the event organizers for registration and event communication.
+            </label>
+          </fieldset>
+
           {/* Registration feedback */}
           {notice && (
             <div
@@ -424,8 +474,9 @@ function StartupRegistrationPage() {
             <button
               type="submit"
               className="glass-button form-submit-button"
+              disabled={busy}
             >
-              Validate Details
+              {busy ? 'Submitting…' : 'Submit Registration'}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
 

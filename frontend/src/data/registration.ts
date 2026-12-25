@@ -15,7 +15,10 @@ export const organizationTypes = [
   'Other',
 ]
 
+export const MIN_HACKATHON_TEAM_SIZE = 2
 export const MAX_HACKATHON_TEAM_SIZE = 4
+export const MIN_STARTUP_TEAM_SIZE = 2
+export const MAX_STARTUP_TEAM_SIZE = 4
 
 export const MAX_RESUME_SIZE = 5 * 1024 * 1024
 
@@ -66,22 +69,15 @@ export function validateParticipant(
     }
   }
 
-  // Validate the contact number
+  // Keep the same validation rules as the backend: Indian mobile or
+  // international number including the country code.
+  const normalized = participant.phone.replace(/[\s().-]/g, '')
+  const isIndianMobile = /^[6-9]\d{9}$/.test(normalized)
+  const isInternational = /^\+[1-9]\d{9,14}$/.test(normalized)
 
-  const phoneDigits = participant.phone.replace(/\D/g, '')
-
-  const validPhoneCharacters = /^[+\d\s()-]+$/.test(
-    participant.phone
-  )
-
-  if (
-    !validPhoneCharacters ||
-    phoneDigits.length < 7 ||
-    phoneDigits.length > 15
-  ) {
-    return 'Please enter a valid contact number.'
+  if (!isIndianMobile && !isInternational) {
+    return 'Enter a valid 10-digit Indian mobile number or an international number with country code.'
   }
-
   return null
 }
 

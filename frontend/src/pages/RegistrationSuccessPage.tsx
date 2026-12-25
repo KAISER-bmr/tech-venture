@@ -16,6 +16,7 @@ import '../styles/RegistrationConfirmation.css'
 interface RegistrationConfirmation {
   registrationId: string
   eventId: EventId
+  lookupToken: string
 }
 
 
@@ -30,7 +31,8 @@ function isRegistrationConfirmation(
 
   if (
     !('registrationId' in value) ||
-    !('eventId' in value)
+    !('eventId' in value) ||
+    !('lookupToken' in value)
   ) {
     return false
   }
@@ -38,6 +40,8 @@ function isRegistrationConfirmation(
   return (
     typeof value.registrationId === 'string' &&
     value.registrationId.trim() !== '' &&
+    typeof value.lookupToken === 'string' &&
+    value.lookupToken.trim() !== '' &&
     events.some((event) => event.id === value.eventId)
   )
 }
@@ -123,8 +127,16 @@ function RegistrationSuccessPage() {
         </div>
 
         <p className="confirmation-note">
-          Keep your registration ID for future reference.
+          Keep your registration ID and private status token for future reference. This confirms receipt, not approval.
         </p>
+
+        <details className="confirmation-reference">
+          <summary>Show private status token</summary>
+          <strong style={{ overflowWrap: 'anywhere' }}>
+            {confirmation.lookupToken}
+          </strong>
+          <p>Keep this token private. It is used to check your registration status.</p>
+        </details>
 
         <div className="confirmation-actions">
 
